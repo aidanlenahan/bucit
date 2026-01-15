@@ -2,20 +2,10 @@
 /**
  * new_inventory.php - Add new replacement parts to inventory
  */
-
-// Database connection parameters
-$servername = "localhost";
-$username = "bucit";
-$password = "m0Mih-Vdm!].Km8F";
-$dbname = "bucit";
+require_once __DIR__ . '/includes/db_config.php';
 
 // Connect to MySQL
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+$conn = getDbConnection();
 
 // Start session and require technician login
 if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -196,6 +186,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             display: flex;
             gap: 10px;
             margin-top: 25px;
+            align-items: center;
         }
 
         .btn {
@@ -206,8 +197,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             transition: all 0.2s;
+            height: 44px;
+            box-sizing: border-box;
         }
 
         .btn-primary {

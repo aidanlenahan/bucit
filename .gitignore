@@ -1,0 +1,12 @@
+# Sensitive configuration files with credentials
+includes/email_config.php
+includes/db_config.php
+includes/phpmyadmin
+
+# Temporary files
+*.tmp
+*.log
+
+# IDE files
+.vscode/
+.idea/
